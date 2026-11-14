@@ -13,10 +13,12 @@ Ouvrir une *issue* avec :
 - la commande ou la requête exacte ;
 - la sortie observée et la sortie attendue.
 
-Les journaux utiles sont `E:\ia\logs\server_rs.log` (serveur),
-`watch_rs.log` (superviseur) et `services_etat.json` (état des services).
-**Ne jamais joindre `data/localai.db`** : il contient des
-jetons en clair.
+Les journaux utiles sont, dans le dossier `logs\` de l'installation
+(`E:\ia\logs` sur la machine de référence), `server_rs.log` (serveur),
+`watch_rs.log` (superviseur), `services_etat.json` (état des services) et
+`installation.log` (installateur).
+**Ne jamais joindre `data/localai.db` ni `data/.neo_keystore`** : la base
+contient le jeton d'accès et les clés d'API, chiffrés avec cette clé.
 
 ## Proposer une modification
 
@@ -35,7 +37,12 @@ jetons en clair.
    npm ci
    npx tsc -b
    npx oxlint
+
+   cd ../..
+   python -m compileall -q code/backend
    ```
+
+   Ce sont les contrôles de la CI (`.github/workflows/ci.yml`).
 
 4. Commiter en [Conventional Commits](https://www.conventionalcommits.org/) :
    `fix(memoire): ...`, `feat(v1): ...`, `docs: ...`.

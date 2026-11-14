@@ -13,15 +13,21 @@ Vérifié par balayage automatique (2026-10-20) :
 - **aucun** marqueur « proprietary / confidential / all rights reserved » ;
 - aucun code vendored/copié d'un autre projet.
 
-## 2. Bibliothèques Python (179 paquets, venv)
+## 2. Bibliothèques Python (venv : 71 paquets de premier niveau dans `code/requirements.txt`, plus leurs dépendances)
 
 | Licence | Part | Exemples |
 |---|---|---|
-| MIT / BSD / Apache-2.0 / PSF | ~95 % | torch, transformers, diffusers, trimesh, rembg, faster-whisper, httpx, gradio, unsloth, reportlab, openpyxl, python-docx, python-pptx, pypdf |
+| MIT / BSD / Apache-2.0 / PSF | ~95 % | torch, transformers, trimesh, rembg, faster-whisper, onnx-asr, httpx, unsloth, reportlab, openpyxl, python-docx, python-pptx, pypdf |
 | MPL-2.0 (copyleft par fichier) | 3 | pyttsx3, orjson, tqdm, certifi |
 | LGPL (copyleft faible, bibliothèque isolée) | 2 | pycountry (LGPL-2.1), unsloth_zoo (LGPL-3) |
 | GPL-3 (copyleft fort, bibliothèque) | 2 | pymeshlab (traitement de mesh 3D), piper-tts (voix neuronale de Néo, chargée seulement à la synthèse) |
 | Runtime Microsoft | 1 | msvc_runtime (DLL VC++ redistribuables Microsoft — gratuit, standard Windows, pas du code du projet) |
+
+faster-whisper (MIT : transcription de secours et décodage audio), onnx-asr
+(MIT : moteur de Parakeet, ONNX Runtime) et openwakeword (Apache-2.0 ; listé
+dans `code/requirements/voix.txt`, mais importé par aucun module du dépôt) sont
+des bibliothèques Python chargées dans le processus de Néo, pas des outils
+externes.
 
 **Ce que ça implique** : en usage privé, aucune contrainte. Si le projet est
 un jour **distribué compilé**, il faudrait écarter les copyleft — pymeshlab
@@ -29,11 +35,12 @@ est remplaçable (trimesh + fast-simplification, déjà présents, font le même
 travail pour nos usages) ; piper-tts aussi (la voix retombe sur SAPI si le
 paquet ou le modèle manque) ; les LGPL se satisfont d'un avertissement.
 
-## 3. Crates Rust (201)
+## 3. Crates Rust (227, d'après `code/localai-rs/Cargo.lock`)
 
-Tout l'écosystème standard **MIT / Apache-2.0** (axum, tokio, serde, reqwest,
-hyper, rusqlite, chrono, clap…). Aucun copyleft. Aucune obligation sur notre
-code, même en distribution.
+L'écosystème standard, très majoritairement **MIT / Apache-2.0** (axum, tokio,
+serde, reqwest, hyper, rusqlite, chrono, clap…), plus quelques licences
+permissives : Unicode-3.0 (`icu_*`), BSD-3-Clause, ISC (`ring`, `untrusted`).
+Aucun copyleft. Aucune obligation sur notre code, même en distribution.
 
 ## 4. Outils externes (processus séparés)
 
@@ -47,9 +54,6 @@ licence, même en distribution binaire :
 | llama.cpp | MIT | conversion GGUF |
 | Real-ESRGAN (ncnn) | BSD-3 | upscale 4K |
 | TripoSR | MIT | image → mesh 3D |
-| faster-whisper | MIT | transcription (secours) et décodage audio |
-| onnx-asr | MIT | moteur de Parakeet (ONNX Runtime) |
-| openWakeWord | Apache-2.0 | mot d'éveil |
 | ffmpeg | GPL/LGPL | montage vidéo (processus séparé) |
 | Blender | GPL | rendus 3D (processus séparé) |
 | OpenSCAD | GPL-3 | CAO paramétrique (processus séparé) |
@@ -78,6 +82,14 @@ licence, même en distribution binaire :
 | **Gemma 4 12B (cerveau conversationnel de Néo)**, gpt-oss 20B, Qwen3.5 9B | Apache-2.0 | ✓ | ✓ |
 | gemma3 | Gemma Terms of Use | ✓ | conditions à vérifier |
 | llama3.1 | Llama Community License | ✓ | conditions à vérifier |
+
+**Non recensés ci-dessus** : l'installateur télécharge, selon le palier, tous
+les modèles du plan `recommended_pulls` (`backend/core/hardware.py`, détail
+dans `docs/DEPLOIEMENT.md` § 2), dont certains ne figurent pas dans ce tableau :
+`all-minilm`, `llama3.2-vision:11b`, `mistral-small`, `mxbai-embed-large`,
+`qwen2.5` (7b, 14b, 32b), `qwen2.5-coder` (7b, 14b, 32b), `qwen3:4b`,
+`qwen3:30b`. Lire leur licence sur leur page avant tout usage
+commercial. À l'inverse, Gemma 4 12B n'est pas téléchargé par l'installateur.
 
 **En pratique** : en usage 100 % privé et local (le cas aujourd'hui), tout
 est conforme. Si le projet devient un **produit commercial**, deux modèles

@@ -54,7 +54,8 @@ graphique en barres, 26 formes colorées).
 Le même modèle parle et voit : plus de déchargement du cerveau quand une image arrive.
 Chat avec image : réflexion si la question est exigeante (« combien… », « quel est… »).
 Vérification du studio (`direction.verifier`) : sans réflexion, ~2 s au lieu de ~15 s.
-Le contexte est partout de 8192 jetons : un autre `num_ctx` ferait recharger le modèle.
+Le contexte de Gemma 4 est partout le même, 16 384 jetons (voir « Une seule taille de
+contexte pour Gemma 4 ») : un autre `num_ctx` ferait recharger le modèle.
 Repli sur `qwen2.5vl:7b` si Gemma 4 manque ; `NEO_IMAGE_VISION` impose un modèle.
 
 ## Modèles écartés : trop gros pour la carte
@@ -95,7 +96,10 @@ python -I code/eval/bench_agents.py duel_<nom> --modele <modele> --niveau tout -
 Le banc reprend là où il s'est arrêté (`*.partiel.jsonl`), décharge le candidat avant de
 juger, et `--juge` change de juge (garder le même pour comparer).
 
-## Agents à outils : `localai-prog-v10` reste en place
+## Agents à outils, 09/11/2026 : `localai-prog-v10` gardé ce jour-là
+
+Depuis, seul l'agent Dev garde ce modèle : voir « Agents à outils : le dialogue d'outils
+complet, puis Gemma 4 » en fin de document.
 
 Banc `code/eval/bench_outils.py` (11 cas sans effet de bord : change, adresse, météo, heure,
 calcul, état de la machine, recherche web ; valeurs attendues calculées au moment du banc),
@@ -216,7 +220,9 @@ le défaut avec localai-prog. Boucle rejouée à l'identique via le toolshim (10
 | localai-prog-v10 | 10/10, 5,3 s | 10/10, 2,0 s (plus d'appel en double) |
 
 Les agents outillés (sauf Dev : code, fichiers, exécution) utilisent désormais le modèle de
-conversation, déjà en VRAM : plus d'échange de modèles de 25 à 35 s entre une conversation et
-un outil. Réglage `agents_modele_conversation` = 0 pour revenir à `default_model` ;
+conversation quand c'est Gemma 4, déjà en VRAM : plus d'échange de modèles de 25 à 35 s entre
+une conversation et un outil (`chat.rs`). L'agent Dev garde `default_model` (réglage, sinon
+variable `LOCALAI_MODEL`, défaut `localai-prog-latest`, `localai-core/src/config.rs`).
+Réglage `agents_modele_conversation` = 0 pour revenir à `default_model` ;
 `modele_conversation`, `agents_modele_conversation` et `model_rapide` sont modifiables par
 `PUT /api/settings`.

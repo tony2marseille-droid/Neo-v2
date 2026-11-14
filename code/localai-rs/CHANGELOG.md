@@ -1,10 +1,55 @@
 # Journal des versions — Néo
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
-versionné selon le format SemVer. Le numéro du binaire est exposé par
-`GET /api/version` (`app`, `version`, `commit`, `build_date`).
+versionné selon le format SemVer. Les versions publiées sont les étiquettes
+git `v*` : la publication (`.github/workflows/version.yml`) en tire le numéro
+de l'archive `Neo-<version>-windows-x64.zip`. L'identité du binaire est
+exposée par `GET /api/version` (`app`, `version`, `commit`, `build_date`) ;
+son champ `version` (`APP_VERSION`, `localai-core/src/config.rs`) est resté à
+`0.4.1` dans les versions 2.0.x : c'est `commit` qui identifie la version.
 
-## [Non publié]
+## [2.0.3] — 2026-11-12
+
+- **Interface** : les modules lourds sont grisés, avec la raison, quand le
+  matériel ne suffit pas (`lib/capacites.ts`, d'après `/api/system/info`) :
+  image 8 Go de carte, vidéo 12 Go, entraînement 16 Go et 32 Go de mémoire
+  vive ; rien n'est grisé sans information.
+- Agent visuel 3D retiré de la conversation (moteur 3D et personnage ne sont
+  plus chargés).
+- Icône d'onglet `favicon.svg`.
+
+## [2.0.2] — 2026-11-11
+
+- **Installateur** : Python 3.12 ou plus récent exigé, lanceur `py` essayé
+  d'abord ; un venv d'une autre application n'est jamais retenu
+  (l'interpréteur dont il dérive le remplace) ; `-Modules` accepte une liste
+  séparée par des virgules.
+
+## [2.0.1] — 2026-11-11
+
+- **Installateur** : un avertissement de pip sur la sortie d'erreur n'arrête
+  plus le script sous Windows PowerShell 5.1 (`Natif`) ; une erreur imprévue
+  est journalisée avec sa ligne et la fenêtre reste ouverte (`trap`).
+
+## [2.0.0] — 2026-11-11
+
+Première version installable (Windows 10/11).
+
+- Installateur `code/installateur/installer.ps1` (sans droits
+  administrateur, relançable, `-Desinstaller`), `Demarrer-Neo.ps1` /
+  `Arreter-Neo.ps1`, archive assemblée par `assembler.ps1` et publiée sur
+  chaque étiquette `v*`.
+- Réglages de la machine dans `neo.toml` (modèle :
+  `code/config/neo.exemple.toml`), lus par `neoconf.rs` et
+  `backend/core/reglages.py` ; cherché aussi en remontant depuis
+  l'exécutable (superviseur lancé sous SYSTEM).
+- Les travaux entre 0.4.1 et 2.0.0 ne sont journalisés ici qu'en partie
+  (section suivante) ; les choix et mesures datés sont dans
+  `docs/CERVEAU.md` et `docs/MEDIAS.md`.
+
+## Entre 0.4.1 et 2.0.0 (inclus dans 2.0.0)
+
+Entrées écrites sous « Non publié » avant la version 2.0.0.
 
 ### Ajouté
 - **tool calling local (toolshim)** : proxy d'émulation `127.0.0.1:8330` pour

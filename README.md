@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <b>L'IA complète qui vit sur ton PC. Rien ne sort.</b><br>
+  <b>L'IA complète qui vit sur ton PC. Rien ne sort sans toi.</b><br>
   Conversation · images 4K · retouche · vidéo · documents Office · 3D imprimable · voix<br>
-  100 % local, en français, sans abonnement.
+  Local par défaut, en français, sans abonnement. Le cloud reste facultatif.
 </p>
 
 <p align="center">
   <img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-7dffa8?style=for-the-badge&labelColor=07130b">
-  <img alt="100 % local" src="https://img.shields.io/badge/100%20%25-local-7dffa8?style=for-the-badge&labelColor=07130b">
+  <img alt="Local par défaut" src="https://img.shields.io/badge/local-par%20d%C3%A9faut-7dffa8?style=for-the-badge&labelColor=07130b">
   <img alt="Windows 10 et 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-dcf5e2?style=for-the-badge&labelColor=07130b">
   <img alt="Rust, Python, React" src="https://img.shields.io/badge/Rust%20%C2%B7%20Python%20%C2%B7%20React-dcf5e2?style=for-the-badge&labelColor=07130b">
 </p>
@@ -54,13 +54,13 @@ Chaque portrait a été demandé à Néo en **une phrase, en français**, puis p
 | 🔒 **Tes données restent chez toi** | Conversations, documents, photos et mémoire restent sur ton disque. Rien n'est envoyé à une entreprise. |
 | 💸 **Gratuit, et ça le restera** | Code sous licence MIT, modèles open source, aucun abonnement, aucune limite de messages. |
 | 🇫🇷 **Pensé en français** | Personnalité, dictée, voix et documents en français ; montants « 1 234,50 € », TVA calculée dans Excel. |
-| 🧰 **Il agit, il ne fait pas que parler** | 62 outils choisis seul : il crée le fichier Excel, prépare l'impression 3D, cherche une source et la cite. |
+| 🧰 **Il agit, il ne fait pas que parler** | 61 outils choisis seul : il crée le fichier Excel, prépare l'impression 3D, cherche une source et la cite. |
 | 🧩 **Tout-en-un** | Conversation, studio photo, vidéo, bureautique, 3D, recherche web et voix dans une seule application. |
-| 📈 **Il progresse avec toi** | Tes notes et son auto-évaluation alimentent un coach hebdomadaire ; tu peux entraîner ton propre modèle. |
+| 📈 **Ton propre modèle** | Tu peux entraîner ton propre modèle sur ta carte graphique : il passe un banc de tests avant de remplacer l'actuel. |
 
 ## De la V1 à la V2 : même phrase, même machine
 
-Les deux portraits ci-dessous ont été produits **aujourd'hui, à partir de la même phrase, sur la même carte graphique** : à gauche le moteur d'image de la V1 (FLUX.1-schnell), à droite le studio de la V2.
+Les deux portraits ci-dessous ont été produits **le 11 novembre, à partir de la même phrase, sur la même carte graphique** : à gauche le moteur d'image de la V1 (FLUX.1-schnell), à droite le studio de la V2.
 
 <table>
   <tr>
@@ -73,8 +73,8 @@ Les deux portraits ci-dessous ont été produits **aujourd'hui, à partir de la 
 | | V1 (25 oct. 2026) | **V2 (11 nov. 2026)** |
 |---|---|---|
 | Agents spécialisés | 7 | **9** |
-| Outils | 41 | **62** |
-| Tests automatisés | 4 | **340** |
+| Outils | 41 | **61** |
+| Tests automatisés | 4 | **598** |
 | Retouche d'une photo | FLUX Kontext : 140 à 218 s, scène recréée | **FLUX.2-klein : 17 s**, seul ce qui est demandé change |
 | Images | FLUX.1-schnell, puis agrandissement | **Studio Néo** : brief, Z-Image-Turbo 4K, passes visage et yeux, vérification |
 | Vidéo | absente | **Storyboard → Wan 2.2 → montage** |
@@ -103,7 +103,7 @@ Décris une sculpture ou une pièce : Néo dessine la référence, en tire un **
   <tr><td align="center">Original</td><td align="center"><b>Retouché en 17 s</b> : le reste est intact</td></tr>
 </table>
 
-## Galerie 4K, générée aujourd'hui
+## Galerie 4K, générée le 11 novembre
 
 Cinq phrases, cinq images en 3840 × 2160, **43 à 69 secondes** chacune, notées 8 ou 9/10 par la vision de Néo.
 
@@ -152,7 +152,7 @@ Néo avance chaque semaine. Deux chantiers sont en cours :
 
 | Domaine | Ce que ça fait |
 |---|---|
-| **Chat** | Néo, un personnage qui réfléchit avant de répondre (Gemma 4 12B, vision comprise) ; 9 agents (Néo, dev, documents/RAG, image, recherche web, bureau, système, 3D, dépôt de code), 62 outils, un routeur unique, relance d'un agent qui n'agit pas |
+| **Chat** | Néo, un personnage qui réfléchit avant de répondre (Gemma 4 12B, vision comprise) ; 9 agents (Néo, dev, documents/RAG, image, recherche web, bureau, système, 3D, dépôt de code), 61 outils, un routeur unique, relance d'un agent qui n'agit pas |
 | **Images 4K** | Studio en trois temps : **comprendre** (brief écrit par le modèle de conversation) → **peindre** (Z-Image-Turbo, 3840×2160, passes visage et yeux) → **vérifier** (contrôle par la vision). Portrait par le chat : 71 à 79 s (mesuré le 11/11). Sujet réel nommé : photo de référence cherchée puis validée |
 | **Retouche et filtres** | Retouche par consigne (« change le ciel », « supprime… ») avec FLUX.2-klein en 17 s ; 22 filtres et effets avec aperçu immédiat, copie en pleine résolution |
 | **Vidéo** | Storyboard → image de chaque plan → **Wan 2.2** (vrai mouvement) → montage ffmpeg |
@@ -160,8 +160,8 @@ Néo avance chaque semaine. Deux chantiers sont en cours :
 | **Fiches de connaissances** | Néo cherche, rédige et garde des fiches (résumé, points clés, sources) ; il s'en ressert quand le sujet revient |
 | **3D / Impression** | Gabarits paramétriques pour les objets courants (de la phrase au fichier 3MF en 35 s), script OpenSCAD libre avec boucle de correction, **Hunyuan3D** pour les formes organiques depuis une simple description, réparations/booléens/fusions, rendus Blender, tranchage G-code, contrôle visuel sur 4 vues |
 | **Système** | météo (Open-Meteo), change (BCE), adresses (IGN), stats PC/GPU, volume, ouverture d'apps, analyse d'écran par vision |
-| **Voix** | mot d'éveil vocal (openWakeWord), dictée Parakeet / Whisper, voix française Piper, client LAN portable |
-| **Auto-amélioration** | feedback utilisateur (1-5) + auto-évaluation (juge interne) + coach hebdomadaire qui transforme les faiblesses en règles injectées dans le prompt |
+| **Voix** | dictée Parakeet (Whisper en secours), voix française Piper |
+| **Retours et entraînement** | notes de l'utilisateur (1-5) ; coach hebdomadaire qui en tire des règles, consultables mais pas encore appliquées aux réponses ; entraînement d'un modèle avec banc avant adoption |
 | **Fine-tuning maison** | corpus → LoRA (unsloth) → merge → GGUF → bench holdout figé (100 prompts, double juge, Wilson 95 %) → promotion conditionnelle |
 | **Installation guidée** | Assistant de première installation : choix de la langue (FR/EN/ES/DE/IT), détection du matériel, plan de modèles adapté (petits en T1, grands en T3), installation en un clic |
 
@@ -169,17 +169,17 @@ Néo avance chaque semaine. Deux chantiers sont en cours :
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│  Navigateur (UI Matrix) / Client vocal LAN / Telegram      │
+│  Navigateur (UI Matrix) / Telegram                         │
 └──────────────────────────┬─────────────────────────────────┘
                            │ :8320 (SSE + REST)
 ┌──────────────────────────▼─────────────────────────────────┐
 │  SERVEUR RUST (axum) : routage, outils, jobs, sécurité     │
 │  routage agents · boucle outils · gardes-fous · jobs       │
-│  auto-évaluation · feedback/coach · télémétrie             │
+│  feedback/coach · télémétrie                               │
 └───────────┬───────────────────────────────┬────────────────┘
-            │ pont sous-processus            │ HTTP
+            │ worker Python résident         │ HTTP
 ┌───────────▼───────────────┐   ┌────────────▼───────────────┐
-│  PYTHON (62 outils)       │   │  OLLAMA :11434             │
+│  PYTHON (61 outils)       │   │  OLLAMA :11434             │
 │  sdgen · t_image · t_video│   │  gemma4:12b (conversation, │
 │  t_mesh · t_pipeline_3d   │   │   vision, agents)          │
 │  t_docs · fiches · t_web  │   │  qwen3-embedding (RAG)     │
@@ -199,14 +199,14 @@ cache** des modèles SD (65 s au lieu de 10-30 min sur SSD QLC).
 
 Serveur Rust de la V2, mesuré le 11 novembre 2026 sur la route `/api/health` :
 
-| Mesure | V2 (mesuré aujourd'hui) |
+| Mesure | V2 (11 novembre 2026) |
 |---|---|
 | Mémoire du serveur | **9,3 Mo** |
 | Temps de réponse médian | **0,11 ms** |
 | Débit (8 connexions) | **9 733 req/s** |
 | Exécutable | **12,4 Mo** |
 
-👉 Détails complets : [`docs/COMPARATIFS.md`](docs/COMPARATIFS.md) ·
+👉
 Architecture : [`docs/TECHNIQUE.md`](docs/TECHNIQUE.md) ·
 Outils : [`docs/SKILLS.md`](docs/SKILLS.md) ·
 Sécurité : [`docs/SECURITE.md`](docs/SECURITE.md) ·
@@ -244,7 +244,7 @@ défaut correspondent à l'installation de référence.
 |---|---|---|
 | `LOCALAI_ROOT` | `E:\ia` | Racine du projet (données, frontend, workspace) |
 | `LOCALAI_DATA` | `<racine>\data` | Dossier de la base SQLite et des fichiers générés |
-| `LOCALAI_HOST` | `0.0.0.0` | Interface d'écoute (`127.0.0.1` pour restreindre au poste) |
+| `LOCALAI_HOST` | `127.0.0.1` | Interface d'écoute (`0.0.0.0` pour ouvrir Néo au réseau local, comme l'option `-Reseau` de l'installateur) |
 | `LOCALAI_PORT` | `8320` | Port HTTP |
 | `OLLAMA_URL` | `http://127.0.0.1:11434` | Endpoint d'Ollama |
 | `LOCALAI_MODEL` | `localai-prog-latest` | Modèle par défaut si la base n'en définit pas |
@@ -253,7 +253,7 @@ Réglages persistants (table `app_settings`, modifiables via `/api/settings`) :
 
 | Clé | Défaut | Rôle |
 |---|---|---|
-| `api_token` | *(vide)* | Jeton Bearer exigé des clients non-loopback ; vide = accès LAN libre |
+| `api_token` | *(vide)* | Jeton Bearer exigé des clients non-loopback ; vide = accès libre depuis le réseau si Néo y est ouvert |
 | `webui_user` / `webui_pass` | *(vide)* | Identifiants de l'UI ; `webui_pass` stocké en `sha256$sel$hash` |
 | `default_model` | `localai-prog-latest` | Modèle proposé par défaut dans l'UI |
 | `model_rapide` | `gemma3:4b` | Modèle des tâches internes (expansion de requêtes, juges) |
@@ -514,4 +514,4 @@ Les dépendances et les modèles gardent leurs propres licences : voir docs/DEPE
 `assistant IA local` · `LLM auto-hébergé` · `Ollama` · `Rust` · `Axum` · `React` · `TypeScript` ·
 `FLUX.1` · `génération d'images 4K` · `text-to-image` · `text-to-3D` · `imprimante 3D` · `STL` ·
 `RAG` · `chatbot hors ligne` · `Telegram bot` · `Whisper STT` · `TTS français` · `fine-tuning LoRA` ·
-`GGUF` · `stable diffusion` · `agents à outils` · `auto-hébergé` · `vie privée` · `sans cloud`
+`GGUF` · `stable diffusion` · `agents à outils` · `auto-hébergé` · `vie privée` · `local par défaut`

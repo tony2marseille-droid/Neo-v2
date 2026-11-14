@@ -1222,7 +1222,7 @@ select option {
   opacity: 1;
 }
 
-/* ---------- Reticle central (heritage HUD OpenJarvis) ---------- */
+/* ---------- Reticule central (HUD) ---------- */
 
 .ring-center {
   position: absolute;

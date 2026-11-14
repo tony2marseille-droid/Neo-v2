@@ -1,7 +1,7 @@
 //! Serveur MCP (Model Context Protocol) minimal, en JSON-RPC 2.0 sur HTTP.
 //!
 //! Permet a un client MCP (Claude Desktop, Cursor, Continue.dev...) de
-//! decouvrir et d'appeler les 58 outils de Neo avec le meme pipeline que
+//! decouvrir et d'appeler tous les outils de Neo avec le meme pipeline que
 //! `/api/outil/execute` : memes permissions (`tool_level`), meme sandbox
 //! Rust, meme execution Python.
 //!

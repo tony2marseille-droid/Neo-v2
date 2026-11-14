@@ -1,7 +1,7 @@
 # Images et vidéo : pipelines, réglages, stockage
 
 Document de référence des choix faits le 08/11/2026, tous mesurés sur la machine
-(RTX 5080 16 Go, 51 Go de RAM). Code : `backend/core/sdgen.py`, `backend/tools/t_video.py`.
+(RTX 5080 16 Go, 48 Go de RAM). Code : `backend/core/sdgen.py`, `backend/tools/t_video.py`.
 
 ## Image : le studio (4K, ~45-70 s de bout en bout)
 
@@ -9,7 +9,8 @@ Code : `backend/tools/t_image.py` (`tool_generate_image`), `backend/core/directi
 `backend/core/sdgen.py`. Refonte du 09/11/2026, après des demandes mal comprises
 (« lazar », « science diction », « effet 3D plongeant ») et des générations bloquées.
 
-1. **Compréhension** (`direction.brief`, 12-18 s avec réflexion, `NEO_IMAGE_REFLEXION=0` : 6-7 s).
+1. **Compréhension** (`direction.brief` ; ~4 s avec `gemma4:12b`, sans réflexion séparée par
+   défaut, mesure du 11/11 ; avec `qwen3:14b` le 09/11 : 12-18 s avec réflexion, 6-7 s sans).
    Méthode imposée au modèle : thème de la demande, puis pour chaque mot douteux 2 à 4
    candidats (orthographe ET son), choix selon le thème, vérification mot à mot ; les doutes
    restants sont dits à l'utilisateur (`ambiguites`). Un **lexique thématique**
@@ -63,8 +64,9 @@ Le 09/11/2026, une génération a dépassé les 600 s du pont Rust : le Python a
   sd-cli meurt avec lui (vérifié).
 - Le pont Rust tue l'**arbre** de processus (`taskkill /T`) au délai dépassé.
 - Sous le verrou GPU, tout sd-cli dont le parent est mort est arrêté avant de commencer.
-- Délai par passe : 300 s (`NEO_SD_DELAI_S`), puis un **essai de secours** de 200 s (FLUX Q4,
-  encodeur de texte sur le processeur, décodage par tuiles) : le total reste sous 600 s.
+- Délai par passe : 300 s (`NEO_SD_DELAI_S`), puis un **essai de secours** de 200 s (encodeur
+  de texte sur le processeur, décodage par tuiles ; FLUX schnell Q4 si la passe bloquée était
+  en FLUX schnell, Z-Image reste Z-Image) : le total reste sous 600 s.
 - Pic mesuré : ~15 Go sur 16 avec le Q8 ; un autre programme gourmand en VRAM pendant la
   génération la fait déborder en mémoire partagée (lenteur), d'où le secours.
 
@@ -74,7 +76,8 @@ Mesure du 09/11/2026 : chargement 23 s, échantillonnage ~27 s, décodage 4 s, r
 
 Modèles essayés et écartés : FLUX Kontext dev en texte→image (bloqué), **FLUX Krea dev Q8**
 (motif de « toile tissée » sur la peau et les dégradés quels que soient guidance et
-attention ; rangé dans `tools/sd/modeles_essai`, utilisable via `LOCALAI_SD_MODEL`).
+attention ; rangé dans `tools/sd/modeles_essai`, utilisable via `LOCALAI_SD_MODEL` avec son
+chemin complet : un nom seul n'est cherché que dans les dossiers `models`).
 
 | Variable | Effet |
 |---|---|
@@ -305,7 +308,7 @@ planche `code/eval/resultats/retouche_planche.jpg`) :
 | **FLUX.2-klein-4B** | **8 à 16 s** | retouche faite, visage, pose et cadrage gardés |
 
 Photo jointe dans le chat (« retouche cette photo : … ») : le serveur l'enregistre dans
-`E:\ia\input\joint_<date>_<n>.<ext>` et donne ce chemin exact au modèle
+`<racine>\input\joint_<date>_<n>.<ext>` et donne ce chemin exact au modèle
 (`vision::enregistrer_jointes`). Avant le 10/11/2026, l'image n'était jamais écrite sur le disque
 et le modèle inventait un nom de fichier (« input_file_0.png ») : la retouche échouait.
 
@@ -347,7 +350,8 @@ Un plan de 3 s (73 images), mesuré étape par étape : image 51 s, Wan 114 s (�
 | Fichiers de Wan (12,8 Go, disque d'archives) | lus par sd-cli | lus pendant l'image | Lecture à froid mesurée : 85 s. Elle démarre en même temps que l'image du plan. |
 | Total, fichiers en cache | ~170 s | ~110 s | |
 
-`--offload-to-cpu` retiré : aucun gain (113 s contre 114 s, image identique), donc gardé.
+`--offload-to-cpu` retiré à l'essai : aucun gain (113 s contre 114 s, image identique), donc
+l'option est gardée.
 
 Fiabilité :
 - Wan passe par le lanceur du studio (`_executer_sd`) : il est tué avec le processus qui l'a
@@ -371,10 +375,12 @@ Tests : `tests_unit/test_video.py`.
   les voix SAPI de Windows ; sans voix choisie, la première voix Piper est utilisée.
   Le Markdown et les blocs de code sont retirés avant la lecture.
 - Voix installée : `fr_FR-tom-medium` (`rhasspy/piper-voices`, ~61 Mo, SHA-256
-  `bf65074c…a234fd41`), paquet `piper-tts` 1.8.0 dans `E:\ia\.venv`.
+  `bf65074c…a234fd41`), paquet `piper-tts` 1.8.0 dans le `.venv` de Néo
+  (`requirements/voix.txt`).
   Environ 2,8 s de calcul pour 10 s de parole (chargement du modèle compris).
-- Dossier : `E:\ia\tools\voix` est une jonction vers `I:\Neo-Archive-2026\tools\voix`
-  (`NEO_VOIX_DIR` pour un autre dossier). Toute paire `nom.onnx` + `nom.onnx.json`
+- Dossier : `<racine>\tools\voix` (`NEO_VOIX_DIR` ou `voix` dans `neo.toml` pour un autre
+  dossier ; sur la machine de référence, une jonction vers `I:\Neo-Archive-2026\tools\voix`).
+  Toute paire `nom.onnx` + `nom.onnx.json`
   déposée là apparaît dans Réglages › Voix sous « Néo (neuronale) — nom ».
 - Sans le paquet `piper-tts` ou sans modèle, les voix Piper disparaissent de la liste et
   la synthèse retombe sur SAPI.
@@ -383,14 +389,15 @@ Tests : `tests_unit/test_video.py`.
 
 ## Stockage hybride des modèles
 
-- `E:\ia\tools\sd` est une jonction vers `I:\Neo-Archive-2026\tools\sd` (disque d'archives,
-  118 Mo/s à froid) : il garde **tous** les modèles et ménage le SSD.
-- `E:\ia\tools\sd_ssd\models` (SSD) contient le **jeu chaud** relu à chaque image :
+- `<racine>\tools\sd` (`LOCALAI_SD_DIR` ou `sd` dans `neo.toml` pour un autre dossier) garde
+  **tous** les modèles ; sur la machine de référence, c'est une jonction vers
+  `I:\Neo-Archive-2026\tools\sd` (disque d'archives, 118 Mo/s à froid), qui ménage le SSD.
+- `tools\sd_ssd\models`, à côté de `tools\sd` (SSD), contient le **jeu chaud** relu à chaque image :
   `z_image_turbo-Q8_0`, `Qwen3-4B-Instruct-2507-Q8_0`, `flux1-schnell-q8_0`, `t5xxl-q8_0`,
   `clip_l`, `ae` (~29 Go). À nom égal, la copie SSD l'emporte
   (`LOCALAI_SD_RAPIDE` pour un autre dossier). Gain : ~25 s au lieu de ~108 s par chargement
   à froid.
-- `E:\ia\tools\sd_ssd\models_edit` (SSD, 4,5 Go) : copie de FLUX.2-klein et de son VAE, lue
+- `tools\sd_ssd\models_edit` (SSD, 4,5 Go) : copie de FLUX.2-klein et de son VAE, lue
   avant `tools/sd/models_edit` (retouche, passes visage et yeux de chaque portrait).
 - `tools/sd/models_video` : Wan 2.2 et ses encodeurs, **séparés** des modèles FLUX
   (le VAE de Wan contient « ae. » dans son nom et était pris pour le VAE de FLUX).
@@ -493,8 +500,8 @@ l'image finale ; flou, grain et vignette sont proportionnels à l'image.
 
 ### PowerPoint
 
-`document_create(type_doc="pptx")` (bibliothèque `python-pptx`, à installer dans
-le venv : `pip install python-pptx`) : page de titre, une diapositive par
+`document_create(type_doc="pptx")` (bibliothèque `python-pptx`, installée avec les
+dépendances de base : `requirements/base.txt`) : page de titre, une diapositive par
 titre `##`, puces, tableau, notes de l'orateur (« Note : … »), suite automatique
 au-delà de 8 lignes. « Une présentation PowerPoint de 5 diapositives sur
 l'énergie solaire » : titre + 5 diapositives.

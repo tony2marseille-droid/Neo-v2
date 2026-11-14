@@ -72,6 +72,5 @@
         @{ Depot = 'scripts\build_exe.ps1';         Vivant = 'E:\ia\scripts\build_exe.ps1' }
         @{ Depot = 'scripts\install_models.ps1';    Vivant = 'E:\ia\scripts\install_models.ps1' }
         @{ Depot = 'scripts\publish_update.ps1';    Vivant = 'E:\ia\scripts\publish_update.ps1' }
-        @{ Depot = 'scripts\SETUP-PC-PUISSANT.md';  Vivant = 'E:\ia\scripts\SETUP-PC-PUISSANT.md' }
     )
 }

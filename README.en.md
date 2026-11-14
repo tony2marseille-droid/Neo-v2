@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <b>A complete AI assistant that runs on your PC. Nothing leaves it.</b><br>
+  <b>A complete AI assistant that runs on your PC. Nothing leaves it without you.</b><br>
   Chat · 4K images · photo editing · video · Office documents · printable 3D · voice<br>
-  100% local, no account, no subscription.
+  Local by default, no account, no subscription. Cloud models stay optional.
 </p>
 
 <p align="center">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-7dffa8?style=for-the-badge&labelColor=07130b">
-  <img alt="100% local" src="https://img.shields.io/badge/100%20%25-local-7dffa8?style=for-the-badge&labelColor=07130b">
+  <img alt="Local by default" src="https://img.shields.io/badge/local-by%20default-7dffa8?style=for-the-badge&labelColor=07130b">
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-dcf5e2?style=for-the-badge&labelColor=07130b">
   <img alt="Rust, Python, React" src="https://img.shields.io/badge/Rust%20%C2%B7%20Python%20%C2%B7%20React-dcf5e2?style=for-the-badge&labelColor=07130b">
 </p>
@@ -55,10 +55,10 @@ Each portrait was requested from Néo in **one sentence**, then painted at 2160 
 |---|---|
 | 🔒 **Your data stays with you** | Conversations, documents, photos and memory stay on your disk. Nothing is sent to a company. |
 | 💸 **Free, and it will stay free** | MIT-licensed code, open models, no subscription, no message limit. |
-| 🧰 **It acts, it doesn't just talk** | 62 tools it picks by itself: it builds the Excel file, prepares the 3D print, searches the web and cites its sources. |
+| 🧰 **It acts, it doesn't just talk** | 61 tools it picks by itself: it builds the Excel file, prepares the 3D print, searches the web and cites its sources. |
 | 🧩 **All in one** | Chat, photo studio, video, office documents, 3D, web search and voice in a single application. |
 | 🔌 **Plugs into your tools** | OpenAI-compatible API (`/v1`) and an MCP server: use Néo as a backend for Open WebUI, Continue.dev, Cursor or Claude Desktop. |
-| 📈 **It improves with you** | Your ratings and its own self-evaluation feed a weekly coach; you can even fine-tune your own model. |
+| 📈 **Your own model** | You can fine-tune your own model on your GPU: it goes through a test bench before it replaces the current one. |
 
 ## From V1 to V2: same prompt, same machine
 
@@ -75,8 +75,8 @@ Both portraits below were generated **on the same day, from the same prompt, on 
 | | V1 (Oct 25, 2026) | **V2 (Nov 11, 2026)** |
 |---|---|---|
 | Specialised agents | 7 | **9** |
-| Tools | 41 | **62** |
-| Automated tests | 4 | **340** |
+| Tools | 41 | **61** |
+| Automated tests | 4 | **598** |
 | Photo edit by instruction | FLUX Kontext: 140–218 s, whole scene re-generated | **FLUX.2-klein: 17 s**, only what you asked changes |
 | Images | FLUX.1-schnell, then upscaling | **Néo studio**: brief, Z-Image-Turbo 4K, face and eye passes, vision check |
 | Video | none | **Storyboard → Wan 2.2 → edit** |
@@ -150,7 +150,7 @@ The interface greys out the modules your machine can't run and tells you why. In
 
 | Area | What it does |
 |---|---|
-| **Chat** | Néo, a character that thinks before answering (Gemma 4 12B, vision included); 9 agents (general, dev, documents/RAG, image, web research, office, system, 3D, code repository), 62 tools, a single router |
+| **Chat** | Néo, a character that thinks before answering (Gemma 4 12B, vision included); 9 agents (general, dev, documents/RAG, image, web research, office, system, 3D, code repository), 61 tools, a single router |
 | **4K images** | Three-step studio: **understand** (the chat model writes a brief) → **paint** (Z-Image-Turbo, 3840×2160, face and eye passes) → **verify** (vision check). Named real subjects: a reference photo is found and validated first |
 | **Editing and filters** | Edit by instruction ("change the sky", "remove…") with FLUX.2-klein in 17 s; 22 filters and effects with instant preview |
 | **Video** | Storyboard → one image per shot → **Wan 2.2** (real motion) → ffmpeg edit |
@@ -158,8 +158,8 @@ The interface greys out the modules your machine can't run and tells you why. In
 | **Knowledge cards** | Néo researches, writes and keeps cards (summary, key points, sources) and reuses them |
 | **3D / printing** | Parametric templates, free OpenSCAD with a correction loop, **Hunyuan3D** for organic shapes, repairs/booleans, Blender renders, G-code slicing, visual check on 4 views |
 | **System** | weather, exchange rates, PC/GPU stats, volume, app launching, screen analysis |
-| **Voice** | wake word (openWakeWord), Parakeet / Whisper dictation, Piper neural voice, portable LAN client |
-| **Self-improvement** | user ratings + internal judge + a weekly coach that turns weaknesses into rules |
+| **Voice** | Parakeet dictation (Whisper as fallback), Piper neural voice |
+| **Feedback and fine-tuning** | user ratings (1-5); a weekly coach that derives rules from them, listed but not yet applied to answers; fine-tuning with a test bench before adoption |
 | **Fine-tuning** | corpus → LoRA (unsloth) → merge → GGUF → frozen benchmark → conditional promotion |
 
 ## 🔌 API
@@ -179,11 +179,11 @@ curl http://localhost:8320/v1/chat/completions \
 ## 🏗️ Architecture
 
 ```
-Browser (UI) / LAN voice client / Telegram
+Browser (UI) / Telegram
                  │  :8320 (SSE + REST)
 RUST SERVER (axum): agent routing · tool loop · safeguards · jobs · telemetry
-        │ subprocess bridge                │ HTTP
-PYTHON (62 tools)                  OLLAMA (Gemma 4, embeddings, your fine-tune)
+        │ resident Python worker           │ HTTP
+PYTHON (61 tools)                  OLLAMA (Gemma 4, embeddings, your fine-tune)
         │
 stable-diffusion.cpp (Z-Image, FLUX.2-klein, Wan 2.2) · Hunyuan3D · OpenSCAD · Blender · Piper · Parakeet
 ```
